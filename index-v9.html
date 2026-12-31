@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GARUDA MUDA V9 — Mobile Control & Camera Upgrade</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d17;color:#f5dfaa;font-family:Arial,sans-serif}
+#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+header{position:fixed;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.panel{background:rgba(8,15,27,.91);border:1px solid #b78a3c;border-radius:12px;padding:9px 11px;box-shadow:0 5px 22px #0008;pointer-events:auto}
+.brand{display:flex;align-items:center;gap:9px}.brand b{display:block;color:#f3cd70;letter-spacing:2px;font-family:Georgia,serif;font-size:15px}.brand small{font-size:9px;letter-spacing:1px;color:#d9c89e}
+#where{font-size:10px;letter-spacing:1px;max-width:42vw;text-align:right}
+.hint{position:fixed;top:75px;left:10px;padding:7px 9px;border-radius:8px;background:#08101dcc;font-size:10px;color:#e8d4a0;pointer-events:none}
+footer{position:fixed;left:10px;right:10px;bottom:10px;display:grid;gap:7px;pointer-events:none}
+footer .panel{pointer-events:auto}.section-label{font-size:9px;color:#e7c46e;letter-spacing:1.5px;margin-bottom:6px}
+.staff{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button{background:#172337;color:#f7e8c5;border:1px solid #9e793d;border-radius:8px;padding:9px 11px;font-size:11px;white-space:nowrap}
+button.primary{background:#805b20;border-color:#e0b75e}button:active{background:#9a712c}
+#modal{display:none;position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,430px);max-height:72vh;overflow:auto;background:rgba(7,14,26,.97);border:1px solid #d3aa55;border-radius:15px;padding:15px;box-shadow:0 12px 40px #000b}
+#modal h2{font-family:Georgia,serif;color:#f2ce77;font-size:21px;margin:14px 0 8px}#modal p{font-size:13px;line-height:1.5;color:#eee0bd}#roomButtons{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#modal .close{float:right}.tiny{font-size:9px;color:#c9b98f}
+#taskInput{width:100%;min-height:78px;resize:vertical;background:#101c2e;color:#f5e7c5;border:1px solid #9e793d;border-radius:9px;padding:10px;font:13px Arial;margin:8px 0}
+#taskList{display:grid;gap:7px;margin-top:12px}#taskSearch{width:100%;background:#101c2e;color:#f5e7c5;border:1px solid #9e793d;border-radius:8px;padding:9px;font:12px Arial;margin:5px 0}#taskPriority{background:#101c2e;color:#f5e7c5;border:1px solid #9e793d;border-radius:8px;padding:8px;font:11px Arial}.task .priority{display:inline-block;margin-top:6px;padding:3px 6px;border:1px solid #9e793d;border-radius:6px;font-size:10px;color:#f2ce77}.task .priority.high{border-color:#d66b58;color:#ffad9b}.task .priority.low{border-color:#6d9c82;color:#a8dfbd}#taskTools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#taskTools button{font-size:10px}#taskSummary{font-size:11px;color:#f0d28d;margin:7px 0}.task{border:1px solid #6f572e;background:#101b2b;border-radius:9px;padding:9px}.task strong{color:#f3cd70;font-size:12px}.task small{display:block;color:#c9b98f;margin-top:4px}.task button{margin:7px 5px 0 0;padding:6px 8px}
+@media(max-width:600px){#modal{width:calc(100vw - 24px);max-height:70vh;padding:12px;top:48%}#modal h2{font-size:19px}.brand b{font-size:13px}.brand small{font-size:8px}#where{font-size:9px;max-width:35vw}.hint{top:68px;max-width:78vw;line-height:1.35}footer{bottom:7px;left:7px;right:7px;gap:5px;max-height:31vh;overflow-y:auto;overflow-x:hidden;white-space:normal;display:grid;align-content:end;padding:0 0 4px;box-sizing:border-box;scrollbar-width:thin}footer .panel{min-width:0}.panel{padding:8px}.staff{flex-wrap:nowrap}.staff button{padding:9px 10px;font-size:11px;min-height:38px}.actions{display:flex;flex-wrap:wrap;white-space:normal}.actions button{padding:8px 9px;font-size:10px;flex:1 0 auto}}
+</style></head>
+<body>
+<div id="scene"></div>
+<header>
+ <div class="panel brand">
+  <svg width="58" height="44" viewBox="0 0 160 110" aria-label="Lambang Garuda"><g fill="none" stroke="#edc15b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M79 43C60 18 34 10 7 19l25 28L7 49q27 31 72 17q45 14 72-17l-25-2 27-28q-27-9-46 24"/><path d="M80 22l-13 30 13 20 13-20zM80 72l-15 24 15-9 15 9z"/><path d="M66 49l-20-10m48 10 20-10"/><path d="M12 20l18 7m118-7-18 7"/></g></svg>
+  <div><b>GARUDA MUDA</b><small>AI DIGITAL SOLUTIONS • V9 • MOBILE CONTROL UPGRADE</small></div>
+ </div>
+ <div class="panel" id="where">LOBI EKSEKUTIF</div>
+</header>
+<div class="hint">Geser satu jari: putar kamera • Cubit: zoom • Sudut Kamera: pilih tampilan</div>
+<footer>
+ <div class="panel"><div class="section-label">ENAM DIVISI GARUDA MUDA</div><div class="staff" id="staff"></div></div>
+ <div class="panel actions"><button class="primary" id="home">⌂ Lobi</button><button id="map">Denah</button><button id="dash">Dashboard</button><button class="primary" id="projects">Proyek AI</button><button id="cameraViews">Sudut Kamera</button><button id="zoomIn">Zoom +</button><button id="zoomOut">Zoom −</button><button id="reset">Reset Kamera</button></div>
+</footer>
+<div id="modal"><button class="close" id="close">Tutup ✕</button><h2 id="mtitle">GARUDA MUDA</h2><p id="mdesc"></p><div id="roomButtons"></div><p class="tiny" id="modalNote">Simulasi kantor 3D GARUDA MUDA.</p></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{
+const root=document.querySelector('#scene');
+if(!window.THREE){root.innerHTML='<div style="padding:25vh 8vw;text-align:center;color:#f1d18a">3D belum termuat. Periksa internet lalu muat ulang halaman.</div>';return;}
+const T=THREE,scene=new T.Scene();scene.background=new T.Color(0x0b1220);scene.fog=new T.Fog(0x0b1220,48,100);
+const camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.1,160);
+const renderer=new T.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;root.appendChild(renderer.domElement);
+scene.add(new T.HemisphereLight(0xe4efff,0x382719,2.1));const key=new T.DirectionalLight(0xffd99b,3.1);key.position.set(-9,17,12);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const gold=new T.MeshStandardMaterial({color:0xd6aa51,metalness:.72,roughness:.24}),glow=new T.MeshStandardMaterial({color:0xffd878,metalness:.68,roughness:.2,emissive:0x533300}),black=new T.MeshStandardMaterial({color:0x111b2b,metalness:.35,roughness:.3}),floorMat=new T.MeshStandardMaterial({color:0x202735,metalness:.42,roughness:.28}),glass=new T.MeshStandardMaterial({color:0x6f9eb5,transparent:true,opacity:.2}),leafMat=new T.MeshStandardMaterial({color:0x28633d,roughness:.7});
+function box(w,h,d,mat,x,y,z,parent=scene){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function label(text,w=4,h=.65,size=42){const c=document.createElement('canvas');c.width=1024;c.height=180;const ctx=c.getContext('2d');ctx.clearRect(0,0,1024,180);ctx.font='bold '+size+'px Georgia';ctx.textAlign='center';ctx.fillStyle='#f3d17d';ctx.shadowColor='#a66a18';ctx.shadowBlur=7;ctx.fillText(text,512,115);const tex=new T.CanvasTexture(c);const s=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true}));s.scale.set(w,h,1);return s}
+const office=new T.Group();scene.add(office);
+// Lantai dan garis aksen
+box(28,.5,24,floorMat,0,-.3,0,office);box(28,.1,24,new T.MeshStandardMaterial({color:0x090e18}),0,-.58,0,office);
+for(let x=-12;x<=12;x+=2)box(.025,.025,22,gold,x,-.02,0,office);
+const ring=new T.Mesh(new T.TorusGeometry(4.7,.075,12,100),glow);ring.rotation.x=Math.PI/2;ring.position.set(0,.04,1.7);office.add(ring);
+// Dinding belakang dan sisi
+box(28,10,.55,black,0,4.8,-12,office);box(.5,10,24,black,-14,4.8,0,office);box(.5,10,24,black,14,4.8,0,office);
+for(let x=-13;x<=13;x+=2.6){box(.055,9,.07,gold,x,4.8,-11.68,office)}
+for(const side of [-1,1])for(let z=-8;z<=8;z+=4){box(.06,7,3.5,gold,side*13.7,4.5,z,office);box(.035,6.7,3.25,glass,side*13.66,4.5,z,office)}
+// Panggung identitas utama
+box(13,.15,.5,gold,0,9.05,-11.55,office);
+const crest=new T.Group();crest.position.set(0,7.55,-11.20);crest.scale.set(.62,.62,.62);office.add(crest);
+function tube(points,r=.1){const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));crest.add(new T.Mesh(new T.TubeGeometry(curve,36,r,8,false),glow))}
+tube([[-4.8,.1,0],[-3.6,1.05,0],[-2.2,1.65,0],[-1.1,1.1,0],[0,.35,0]],.15);tube([[4.8,.1,0],[3.6,1.05,0],[2.2,1.65,0],[1.1,1.1,0],[0,.35,0]],.15);
+for(let i=0;i<7;i++){tube([[-4.35+i*.43,.12+i*.18,0],[-2.95+i*.34,.72+i*.16,0],[-1.22,.48+i*.10,0]],.042);tube([[4.35-i*.43,.12+i*.18,0],[2.95-i*.34,.72+i*.16,0],[1.22,.48+i*.10,0]],.042)}
+tube([[0,1.85,0],[-.42,.95,0],[0,.35,0],[.42,.95,0],[0,1.85,0]],.14);tube([[0,.35,0],[-.48,-.7,0],[0,-.38,0],[.48,-.7,0]],.1);
+const head=new T.Mesh(new T.SphereGeometry(.25,18,14),glow);head.position.set(0,1.9,0);crest.add(head);
+const mainTitle=label('GARUDA MUDA',7.1,.86,76);mainTitle.position.set(0,5.95,-11.20);office.add(mainTitle);
+const sub=label('AI DIGITAL SOLUTIONS',5.3,.52,46);sub.position.set(0,5.08,-11.20);office.add(sub);
+const motto=label('INNOVATE • COLLABORATE • GROW',5,.4,32);motto.position.set(0,4.55,-11.25);office.add(motto);
+// Resepsionis
+box(8,.22,2.2,gold,0,1.05,7.2,office);box(7.8,.95,2,black,0,.55,7.2,office);const welcome=label('WELCOME TO GARUDA MUDA',4.5,.45,38);welcome.position.set(0,.8,6.15);office.add(welcome);
+// tanaman
+function plant(x,z){box(.8,.65,.8,black,x,.33,z,office);for(let i=0;i<7;i++){const l=new T.Mesh(new T.SphereGeometry(.32,12,10),leafMat);l.scale.set(1.7,.48,.7);l.position.set(x+Math.cos(i*.9)*.48,1.35+(i%3)*.12,z+Math.sin(i*.9)*.48);office.add(l)}}
+[[-11,7],[-10,-8],[11,7],[10,-8],[-7,9],[7,9]].forEach(p=>plant(...p));
+// Meja dan staf
+const staffData=[['Jansen','Direktur','Memimpin perusahaan dan menetapkan prioritas.',0x334b6b],['Sherly','Admin','Mengelola dokumen, data, dan jadwal kantor.',0x78a9cb],['Nyla','Marketing','Menyusun promosi dan strategi pemasaran.',0xc17a9b],['Amelia','Desainer','Membuat konsep visual dan materi desain.',0x9b88ce],['Afgan','Customer Service','Melayani pertanyaan dan kebutuhan pelanggan.',0x75b899],['Permata','Keuangan','Mengelola pencatatan dan laporan keuangan.',0xc99a5e]];
+const positions=[[-10,1],[-6,-4],[-2,-4],[2,-4],[6,1],[10,1]],actors=[];
+staffData.forEach((d,i)=>{const [x,z]=positions[i];box(2.6,.14,1.45,gold,x,1.05,z,office);box(2.48,.72,1.32,black,x,.62,z,office);box(1,.62,.07,new T.MeshStandardMaterial({color:0x17446a,emissive:0x082b4b}),x,1.48,z-.45,office);const g=new T.Group();g.position.set(x,0,z+.55);office.add(g);const suit=new T.Mesh(new T.CylinderGeometry(.34,.4,1.05,14),new T.MeshStandardMaterial({color:d[3]}));suit.position.y=1;g.add(suit);const face=new T.Mesh(new T.SphereGeometry(.27,16,14),new T.MeshStandardMaterial({color:0xd7ad8c}));face.position.y=1.72;g.add(face);const armMat=new T.MeshStandardMaterial({color:d[3]});const armL=new T.Mesh(new T.CylinderGeometry(.075,.095,.48,10),armMat);armL.position.set(-.29,1.22,-.18);armL.rotation.x=Math.PI/2;g.add(armL);const armR=new T.Mesh(new T.CylinderGeometry(.075,.095,.48,10),armMat);armR.position.set(.29,1.22,-.18);armR.rotation.x=Math.PI/2;g.add(armR);const tag=label(d[0],4.35,.86,68);tag.position.y=2.62;g.add(tag);const roleTag=label(d[1],3.9,.48,34);roleTag.position.y=2.16;g.add(roleTag);actors.push({g,x,z:z+.55,phase:i*.9,armL,armR})});
+// Enam zona divisi: bingkai lantai emas dan papan nama agar tiap ruangan mudah dikenali
+const roomNames=['RUANG DIREKTUR','RUANG ADMIN','RUANG MARKETING','STUDIO DESAIN','RUANG CUSTOMER SERVICE','RUANG KEUANGAN'];
+positions.forEach((p,i)=>{
+  const [x,z]=p;
+  const zone=new T.Group();office.add(zone);
+  const w=3.65,d=5.0,edgeY=.025;
+  box(w,.045,.07,glow,x,edgeY,z-2.45,zone);box(w,.045,.07,glow,x,edgeY,z+2.45,zone);
+  box(.07,.045,d,glow,x-w/2,edgeY,z,zone);box(.07,.045,d,glow,x+w/2,edgeY,z,zone);
+  // Sekat kaca rendah berbentuk U: sisi dan belakang tertutup, bagian depan tetap terbuka.
+  box(.07,1.85,d-.25,glass,x-w/2+.04,.93,z,zone);box(.07,1.85,d-.25,glass,x+w/2-.04,.93,z,zone);
+  box(w-.12,1.55,.07,glass,x,.78,z-d/2+.08,zone);
+  box(.10,.08,d-.25,gold,x-w/2+.04,1.90,z,zone);box(.10,.08,d-.25,gold,x+w/2-.04,1.90,z,zone);
+  box(w-.12,.08,.09,gold,x,1.60,z-d/2+.08,zone);
+  const sign=label(roomNames[i],3.5,.42,31);sign.position.set(x,3.35,z-2.15);zone.add(sign);
+});
+// Ruang rapat
+box(5.2,3.8,.12,glass,8.8,2,-8.8,office);box(.12,3.8,5.2,gold,6.2,2,-6.2,office);box(.12,3.8,5.2,gold,11.4,2,-6.2,office);box(4,.18,1.5,gold,8.8,1,-6.3,office);box(3.8,.55,1.35,black,8.8,.68,-6.3,office);const meet=label('RUANG RAPAT',2.5,.4,40);meet.position.set(8.8,4.1,-8.65);office.add(meet);
+// Camera: wide opening view, keeps full lobby and wall identity in frame
+let yaw=0,pitch=.25,dist=43,targetYaw=0,targetPitch=.25,targetDist=43;const look=new T.Vector3(0,3.7,0),targetLook=look.clone();
+function updateCamera(){camera.position.set(look.x+Math.sin(yaw)*Math.cos(pitch)*dist,look.y+Math.sin(pitch)*dist,look.z+Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(look)}
+updateCamera();
+const staffEl=document.querySelector('#staff'),modal=document.querySelector('#modal'),roomButtons=document.querySelector('#roomButtons');
+const rooms=['Ruang Direktur','Ruang Admin','Ruang Marketing','Studio Desain','Ruang Customer Service','Ruang Keuangan'];
+function showModal(title,desc){document.querySelector('#mtitle').textContent=title;document.querySelector('#mdesc').textContent=desc;modal.style.display='block'}
+function focus(i){modal.style.display='none';document.querySelector('#where').textContent=rooms[i].toUpperCase();targetYaw=0;targetPitch=.20;targetDist=25;targetLook.set(positions[i][0],2.05,positions[i][1]+.55)}
+staffData.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0]+' · '+d[1];b.onclick=()=>{focus(i);showModal(rooms[i],d[1]+' — '+d[0]+'. '+d[2])};staffEl.appendChild(b);const rb=document.createElement('button');rb.textContent=rooms[i];rb.onclick=()=>{focus(i);modal.style.display='none'};roomButtons.appendChild(rb)});
+function home(){modal.style.display='none';document.querySelector('#where').textContent='LOBI EKSEKUTIF';targetYaw=0;targetPitch=.22;targetDist=43;targetLook.set(0,3.7,0)}
+document.querySelector('#home').onclick=home;document.querySelector('#reset').onclick=home;
+function openCameraViews(){
+  document.querySelector('#mtitle').textContent='Sudut Kamera GARUDA MUDA';
+  document.querySelector('#mdesc').textContent='Pilih sudut siap pakai. Kamera akan berpindah dengan gerakan halus; Tuan Muda tetap bisa menggeser layar dan mencubit untuk zoom.';
+  roomButtons.innerHTML='';
+  const views=[
+    {name:'Tampilan Lobi',yaw:0,pitch:.22,dist:43,look:[0,3.7,0],where:'LOBI EKSEKUTIF'},
+    {name:'Sudut Kiri',yaw:-.48,pitch:.30,dist:40,look:[-1,3.4,0],where:'SUDUT KIRI'},
+    {name:'Sudut Kanan',yaw:.48,pitch:.30,dist:40,look:[1,3.4,0],where:'SUDUT KANAN'},
+    {name:'Tampak Atas',yaw:0,pitch:.46,dist:45,look:[0,1.5,0],where:'TAMPAK ATAS'},
+    {name:'Dekat Lambang Garuda',yaw:0,pitch:.18,dist:25,look:[0,6.2,-8.2],where:'LAMBANG GARUDA'}
+  ];
+  views.forEach(v=>{const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>{targetYaw=v.yaw;targetPitch=v.pitch;targetDist=v.dist;targetLook.set(...v.look);document.querySelector('#where').textContent=v.where;modal.style.display='none'};roomButtons.appendChild(b)});
+  document.querySelector('#modalNote').textContent='Kontrol manual: geser satu jari untuk memutar kamera, cubit dua jari untuk zoom.';
+  modal.style.display='block';
+}
+document.querySelector('#cameraViews').onclick=openCameraViews;
+document.querySelector('#zoomIn').onclick=()=>{targetDist=Math.max(22,targetDist-2)};document.querySelector('#zoomOut').onclick=()=>{targetDist=Math.min(52,targetDist+2)};
+document.querySelector('#map').onclick=()=>showModal('Denah Kantor GARUDA MUDA','Lobi dan resepsionis berada di tengah depan. Enam meja divisi berada di area utama. Ruang rapat berada di sisi kanan belakang.');
+const STORAGE_KEY='garuda_muda_v7_tasks';
+let tasks=[];
+try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))tasks=parsed.filter(t=>t&&typeof t.title==='string'&&Number.isInteger(t.owner)&&t.owner>=0&&t.owner<staffData.length&&typeof t.status==='string')}}catch(e){tasks=[]}
+function saveTasks(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks))}catch(e){console.warn('Penyimpanan lokal tidak tersedia',e)}}
+function roleFor(text){const q=text.toLowerCase();if(/desain|logo|poster|gambar|thumbnail|visual/.test(q))return 3;if(/promosi|marketing|iklan|pemasaran|konten|youtube|sosial media|jualan/.test(q))return 2;if(/pelanggan|customer|keluhan|layanan|balas pesan/.test(q))return 4;if(/uang|anggaran|biaya|keuangan|laporan keuangan/.test(q))return 5;if(/jadwal|dokumen|administrasi|data|surat/.test(q))return 1;return 0}
+function renderTasks(){const list=document.querySelector('#taskList');if(!list)return;list.innerHTML='';const summary=document.querySelector('#taskSummary');if(summary)summary.textContent='Total: '+tasks.length+' • Menunggu: '+tasks.filter(t=>t.status!=='Selesai').length+' • Selesai: '+tasks.filter(t=>t.status==='Selesai').length;const search=(document.querySelector('#taskSearch')?.value||'').trim().toLowerCase();const filtered=tasks.map((t,index)=>({t,index})).filter(({t})=>!search||(t.title+' '+staffData[t.owner][0]+' '+staffData[t.owner][1]).toLowerCase().includes(search));if(!tasks.length){list.innerHTML='<div class="tiny">Belum ada proyek. Tulis perintah pertama di atas.</div>';return}if(!filtered.length){list.innerHTML='<div class="tiny">Tidak ada tugas yang cocok dengan pencarian.</div>';return}filtered.forEach(({t,i:index})=>{const d=document.createElement('div');d.className='task';const title=document.createElement('strong');title.textContent=(index+1)+'. '+t.title;const info=document.createElement('small');info.textContent='Penanggung jawab: '+staffData[t.owner][0]+' ('+staffData[t.owner][1]+') • Status: '+t.status;const priority=document.createElement('span');priority.className='priority '+(t.priority==='Tinggi'?'high':t.priority==='Rendah'?'low':'');priority.textContent='Prioritas: '+(t.priority||'Normal');d.append(title,info,priority);const done=document.createElement('button');done.textContent=t.status==='Selesai'?'Buka kembali':'Tandai selesai';done.onclick=()=>{t.status=t.status==='Selesai'?'Menunggu':'Selesai';saveTasks();renderTasks()};const reassign=document.createElement('button');reassign.textContent='Alihkan ke Jansen';reassign.onclick=()=>{t.owner=0;saveTasks();renderTasks()};const del=document.createElement('button');del.textContent='Hapus';del.onclick=()=>{if(confirm('Hapus tugas ini?')){tasks.splice(index,1);saveTasks();renderTasks()}};d.append(done,reassign,del);list.append(d)})}
+function exportTasks(){
+ const payload={app:'GARUDA MUDA',version:'9.0',exportedAt:new Date().toISOString(),tasks};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='GARUDA_MUDA_Cadangan_Tugas.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importTasks(e){const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(String(reader.result||''));const incoming=Array.isArray(data)?data:data.tasks;if(!Array.isArray(incoming))throw new Error('Format cadangan tidak cocok');const clean=incoming.filter(t=>t&&typeof t.title==='string'&&Number.isInteger(t.owner)&&t.owner>=0&&t.owner<staffData.length).map(t=>({title:t.title.slice(0,500),owner:t.owner,status:t.status==='Selesai'?'Selesai':'Menunggu',priority:['Tinggi','Normal','Rendah'].includes(t.priority)?t.priority:'Normal'}));if(!confirm('Impor '+clean.length+' tugas? Daftar tugas saat ini akan diganti.'))return;tasks=clean;saveTasks();renderTasks();alert('Cadangan berhasil dimuat.');}catch(err){alert('File cadangan tidak valid atau rusak.');}finally{e.target.value=''}};reader.readAsText(file)}
+function openProjects(){document.querySelector('#mtitle').textContent='Pusat Perintah Proyek';document.querySelector('#mdesc').textContent='Tulis pekerjaan yang ingin dimulai. GARUDA MUDA V9 akan mengarahkan tugas ke divisi yang paling sesuai. Ini prototipe manajemen tugas; pengerjaan AI otomatis memerlukan koneksi layanan AI.';roomButtons.innerHTML='<textarea id="taskInput" placeholder="Contoh: Buat konsep promosi untuk usaha kuliner..." aria-label="Perintah proyek"></textarea><select id="taskPriority" aria-label="Prioritas tugas"><option value="Normal">Prioritas: Normal</option><option value="Tinggi">Prioritas: Tinggi</option><option value="Rendah">Prioritas: Rendah</option></select> <button class="primary" id="addTask">Buat tugas</button><div id="taskSummary"></div><input id="taskSearch" type="search" placeholder="Cari tugas atau nama karyawan..." aria-label="Cari tugas"><div id="taskTools"><button id="exportTasks">Ekspor cadangan</button><button id="importTasks">Impor cadangan</button><input id="backupFile" type="file" accept="application/json,.json" hidden></div><div id="taskList"></div>'; document.querySelector('#modalNote').textContent='Persetujuan dan pemeriksaan hasil tetap di tangan Tuan Muda.';modal.style.display='block';renderTasks();document.querySelector('#taskSearch').oninput=renderTasks;document.querySelector('#exportTasks').onclick=exportTasks;document.querySelector('#importTasks').onclick=()=>document.querySelector('#backupFile').click();document.querySelector('#backupFile').onchange=importTasks;document.querySelector('#addTask').onclick=()=>{const input=document.querySelector('#taskInput');const title=input.value.trim();if(!title){input.focus();return}tasks.unshift({title,owner:roleFor(title),status:'Menunggu',priority:document.querySelector('#taskPriority').value});saveTasks();input.value='';renderTasks()}}
+document.querySelector('#projects').onclick=openProjects;
+document.querySelector('#dash').onclick=()=>{showModal('Dashboard Direktur Jansen','Ringkasan pusat kendali GARUDA MUDA V9. Jumlah tugas: '+tasks.length+'. Tugas selesai: '+tasks.filter(t=>t.status==='Selesai').length+'. Gunakan tombol Proyek AI untuk memberi perintah dan membagi tugas.');document.querySelector('#modalNote').textContent='Tugas tersimpan di browser HP. Gunakan Ekspor cadangan agar tugas dapat dipindahkan atau dipulihkan. Belum ada pengerjaan otomatis oleh AI eksternal.'};
+document.querySelector('#close').onclick=()=>modal.style.display='none';
+modal.addEventListener('click',e=>{if(e.target===modal)modal.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.style.display='none'});
+// Orbit controls V7.3: drag one finger, pinch two fingers, wheel zoom
+const canvas=renderer.domElement;let active=new Map(),lastPinch=0;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);active.set(e.pointerId,{x:e.clientX,y:e.clientY});if(active.size===2){const a=[...active.values()];lastPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}});
+canvas.addEventListener('pointermove',e=>{if(!active.has(e.pointerId))return;const prev=active.get(e.pointerId);active.set(e.pointerId,{x:e.clientX,y:e.clientY});if(active.size===1){targetYaw-=(e.clientX-prev.x)*.004;targetPitch=Math.max(.10,Math.min(.48,targetPitch+(e.clientY-prev.y)*.0020))}else if(active.size===2){const a=[...active.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(lastPinch)targetDist=Math.max(22,Math.min(52,targetDist+(lastPinch-d)*.04));lastPinch=d}});
+function release(e){active.delete(e.pointerId);if(active.size<2)lastPinch=0}canvas.addEventListener('pointerup',release);canvas.addEventListener('pointercancel',release);
+canvas.addEventListener('wheel',e=>{targetDist=Math.max(22,Math.min(52,targetDist+e.deltaY*.025));e.preventDefault()},{passive:false});
+function animate(t){requestAnimationFrame(animate);yaw+=(targetYaw-yaw)*.065;pitch+=(targetPitch-pitch)*.065;dist+=(targetDist-dist)*.065;look.lerp(targetLook,.075);updateCamera();actors.forEach(a=>{a.g.position.x=a.x+Math.sin(t*.0007+a.phase)*.08;a.g.position.y=Math.abs(Math.sin(t*.0015+a.phase))*.025;a.armL.rotation.z=Math.sin(t*.002+a.phase)*.10;a.armR.rotation.z=-Math.sin(t*.002+a.phase)*.10});renderer.render(scene,camera)}
+animate(0);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+})();
+</script></body></html>
